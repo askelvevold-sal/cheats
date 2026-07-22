@@ -1,0 +1,128 @@
+{
+  "title": "Vim / Neovim",
+  "slug": "vim",
+  "icon": "⌨️",
+  "subtitle": "personalized — includes the Norwegian remaps and flash.nvim",
+  "sections": [
+    {
+      "title": "Search & Replace",
+      "note": "the one you keep googling",
+      "featured": true,
+      "rows": [
+        { "keys": "`:%s/old/new/g`", "desc": "Replace old with new in the whole file", "sub": "% = every line, g = every occurrence on each line (drop g to only replace the first per line)" },
+        { "keys": "`:%s/old/new/gc`", "desc": "Same, but ask before each replacement", "sub": "y = yes, n = skip, a = all remaining, q = quit" },
+        { "keys": "`:s/old/new/g`", "desc": "Replace on the current line only" },
+        { "keys": "`:'<,'>s/old/new/g`", "desc": "Replace within a visual selection", "sub": "select with [[V]] first, then press [[ø]] — the range fills in automatically" },
+        { "keys": "`:10,25s/old/new/g`", "desc": "Replace on lines 10–25" },
+        { "keys": "`:.,+5s/old/new/g`", "desc": "Replace from the current line through the next 5 lines", "sub": "pairs perfectly with relative line numbers — read the offset straight off the gutter; . = current line, -3,. would mean the 3 lines above through here" },
+        { "keys": "`:%s/old/new/gi`", "desc": "Case-insensitive replace" }
+      ],
+      "tip": "Remember: with your remap, all of these start with [[ø]] instead of [[:]]. The search part accepts regex — `\\(group\\)` captures, `\\1` reuses it in the replacement."
+    },
+    {
+      "title": "Norwegian remaps",
+      "rows": [
+        { "keys": "[[ø]]", "tag": "custom", "desc": "Command mode (same as [[:]])" },
+        { "keys": "[[-]]", "tag": "custom", "desc": "Search (same as [[/]])" },
+        { "keys": "[[æ]]", "tag": "custom", "desc": "Jump to end of line (same as [[$]])" },
+        { "keys": "[[å]]", "tag": "custom", "desc": "Jump to first character of line (same as [[^]])" }
+      ],
+      "tip": "These work with operators too: [[d]][[æ]] deletes to end of line, [[y]][[å]] yanks to start."
+    },
+    {
+      "title": "Flash.nvim",
+      "note": "jump anywhere",
+      "rows": [
+        { "keys": "[[s]] + 2 chars", "tag": "flash", "desc": "Labels appear on every match — press a label to jump there" },
+        { "keys": "[[S]]", "tag": "flash", "desc": "Label syntax nodes around cursor — select the block/function you're in" },
+        { "keys": "[[d]][[s]] + chars", "desc": "Delete from cursor to the jump target", "sub": "works with y, c too" },
+        { "keys": "[[f]] / [[t]] + char", "desc": "Jump onto / just before a character; repeat [[f]] to hop to next match" }
+      ]
+    },
+    {
+      "title": "Modes",
+      "rows": [
+        { "keys": "[[i]] / [[a]]", "desc": "Insert before / after cursor" },
+        { "keys": "[[I]] / [[A]]", "desc": "Insert at start / end of line" },
+        { "keys": "[[o]] / [[O]]", "desc": "Open new line below / above" },
+        { "keys": "[[v]] / [[V]]", "desc": "Visual mode (characters / whole lines)" },
+        { "keys": "[[Ctrl]]+[[v]]", "desc": "Visual block — edit a column of text" },
+        { "keys": "[[Esc]]", "desc": "Back to normal mode" }
+      ]
+    },
+    {
+      "title": "Moving around",
+      "rows": [
+        { "keys": "[[h]] [[j]] [[k]] [[l]]", "desc": "Left, down, up, right" },
+        { "keys": "[[w]] / [[b]]", "desc": "Next / previous word" },
+        { "keys": "[[e]]", "desc": "End of word" },
+        { "keys": "[[0]]", "desc": "Very start of line", "sub": "you have å for first non-blank character" },
+        { "keys": "[[gg]] / [[G]]", "desc": "Top / bottom of file" },
+        { "keys": "`42G` or `:42`", "desc": "Go to line 42" },
+        { "keys": "[[%]]", "desc": "Jump to matching bracket" },
+        { "keys": "[[{]] / [[}]]", "desc": "Previous / next paragraph or block" },
+        { "keys": "[[Ctrl]]+[[d]] / [[u]]", "desc": "Scroll half a page down / up" },
+        { "keys": "[[Ctrl]]+[[o]] / [[i]]", "desc": "Jump back / forward through jump history" }
+      ]
+    },
+    {
+      "title": "Editing",
+      "rows": [
+        { "keys": "[[x]]", "desc": "Delete character" },
+        { "keys": "[[dd]] / [[dw]]", "desc": "Delete line / word", "sub": "deleted text is yanked — paste it with p" },
+        { "keys": "[[D]] / [[C]]", "desc": "Delete / change to end of line" },
+        { "keys": "[[cw]] / [[cc]]", "desc": "Change word / whole line (delete + insert mode)" },
+        { "keys": "[[r]] + char", "desc": "Replace single character" },
+        { "keys": "[[yy]] / [[yw]]", "desc": "Yank (copy) line / word" },
+        { "keys": "[[p]] / [[P]]", "desc": "Paste after / before cursor" },
+        { "keys": "[[J]]", "desc": "Join line below onto this one" },
+        { "keys": "[[u]] / [[Ctrl]]+[[r]]", "desc": "Undo / redo" },
+        { "keys": "[[.]]", "desc": "Repeat the last change — surprisingly powerful" }
+      ]
+    },
+    {
+      "title": "Text objects",
+      "note": "use after d, c, y, v",
+      "rows": [
+        { "keys": "[[ciw]]", "desc": "Change inner word — works anywhere inside the word" },
+        { "keys": "[[ci\"]] / [[ci']]", "desc": "Change inside quotes" },
+        { "keys": "[[ci(]] / [[ci{]]", "desc": "Change inside parentheses / braces" },
+        { "keys": "[[cit]]", "desc": "Change inside HTML/XML tag" },
+        { "keys": "[[dap]]", "desc": "Delete a paragraph" },
+        { "keys": "[[ya(]]", "desc": "Yank parentheses including the parens", "sub": "i = inner, a = around" }
+      ],
+      "tip": "Pattern: operator + i/a + object. Mix freely — [[vi{]] selects inside braces, [[da\"]] deletes a quoted string with its quotes."
+    },
+    {
+      "title": "Search",
+      "rows": [
+        { "keys": "[[-]]text[[Enter]]", "desc": "Search forward", "sub": "your remap of /" },
+        { "keys": "[[?]]text", "desc": "Search backward" },
+        { "keys": "[[n]] / [[N]]", "desc": "Next / previous match" },
+        { "keys": "[[*]] / [[#]]", "desc": "Search for the word under the cursor, forward / backward" },
+        { "keys": "`:noh`", "desc": "Clear search highlighting" }
+      ],
+      "tip": "Search is smart-case (your config): lowercase matches everything, any uppercase makes it exact."
+    },
+    {
+      "title": "Visual mode tricks",
+      "rows": [
+        { "keys": "[[>]] / [[<]]", "desc": "Indent / outdent selection", "sub": "in normal mode: >> for one line" },
+        { "keys": "[[gu]] / [[gU]]", "desc": "Lowercase / uppercase selection" },
+        { "keys": "[[=]]", "desc": "Auto-format selection" },
+        { "keys": "[[gc]]", "desc": "Toggle comment (also [[gcc]] for current line in normal mode)" },
+        { "keys": "[[o]]", "desc": "Jump to the other end of the selection" }
+      ]
+    },
+    {
+      "title": "VSCode integration",
+      "rows": [
+        { "keys": "[[gd]]", "desc": "Go to definition" },
+        { "keys": "[[gh]] or [[K]]", "desc": "Show hover info" },
+        { "keys": "[[gq]]", "desc": "Format selection" },
+        { "keys": "`:w`", "desc": "Save file (VSCode save)" },
+        { "keys": "[[Ctrl]]+[[o]]", "desc": "Navigate back — handy after gd" }
+      ]
+    }
+  ]
+}

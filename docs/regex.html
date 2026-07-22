@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex — Cheat Sheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔍%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F3F5F4; --card: #FFFFFF; --ink: #1C2422; --muted: #5B6663;
+    --accent: #0E7466; --accent-soft: #0E74661A;
+    --key-bg: #FAFCFB; --key-border: #CDD6D3; --key-shadow: #B9C4C0;
+    --custom-bg: #FDF3E3; --custom-ink: #96570A;
+    --plugin-bg: #EDEAF8; --plugin-ink: #5B4AA8;
+    --rule: #E2E7E5; --code-bg: #EEF2F1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101615; --card: #18201E; --ink: #E4EAE8; --muted: #8B9793;
+      --accent: #4CC7B4; --accent-soft: #4CC7B41F;
+      --key-bg: #202A28; --key-border: #34423E; --key-shadow: #0B100F;
+      --custom-bg: #3A2C12; --custom-ink: #E8B15C;
+      --plugin-bg: #292344; --plugin-ink: #B3A5F0;
+      --rule: #26302D; --code-bg: #1F2927;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+  h1 { font-size: 1.5rem; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.9rem; }
+  a.back { color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-right: auto; order: -1; flex-basis: 100%; }
+  a.back:hover { text-decoration: underline; }
+  .filter-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 14px; }
+  #filter { width: 100%; padding: 10px 14px; font: inherit; color: var(--ink);
+            background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+  #filter:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #filter::placeholder { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+          gap: 16px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+          padding: 16px 18px 12px; }
+  .card.featured { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+  .card h2 { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .card h2 .note { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+  .row { display: grid; grid-template-columns: 168px 1fr; gap: 12px; padding: 5px 0;
+         border-top: 1px solid var(--rule); align-items: baseline; }
+  .row:first-of-type { border-top: none; }
+  .card.featured .row { grid-template-columns: 280px 1fr; }
+  .row .desc { color: var(--ink); }
+  .row .desc small { color: var(--muted); display: block; font-size: 0.82rem; }
+  kbd, code.cmd { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.86rem; }
+  kbd { display: inline-block; padding: 1px 7px 2px; background: var(--key-bg);
+        border: 1px solid var(--key-border); border-bottom-width: 2px;
+        border-bottom-color: var(--key-shadow); border-radius: 5px; white-space: nowrap; }
+  code.cmd { background: var(--code-bg); padding: 2px 7px; border-radius: 5px; }
+  .tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
+         padding: 1px 7px; border-radius: 99px; vertical-align: 2px; margin-left: 6px; }
+  .tag.custom { background: var(--custom-bg); color: var(--custom-ink); }
+  .tag.plugin { background: var(--plugin-bg); color: var(--plugin-ink); }
+  .tip { margin-top: 12px; padding: 9px 12px; background: var(--accent-soft);
+         border-radius: 7px; font-size: 0.86rem; color: var(--ink); }
+  .tip code.cmd { background: transparent; padding: 0; }
+  .hidden { display: none; }
+  .no-results { color: var(--muted); text-align: center; padding: 40px 0; }
+
+  /* index page */
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  a.sheet { display: block; background: var(--card); border: 1px solid var(--rule);
+            border-radius: 10px; padding: 18px; text-decoration: none; color: var(--ink); }
+  a.sheet:hover { border-color: var(--accent); }
+  a.sheet .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  a.sheet h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  a.sheet p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+  a.sheet .count { display: block; margin-top: 10px; color: var(--accent); font-size: 0.78rem;
+                   font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  #results { margin-bottom: 20px; }
+  .hit { display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+         padding: 9px 14px; margin-bottom: 6px; text-decoration: none; color: var(--ink); }
+  .hit:hover { border-color: var(--accent); }
+  .hit .where { color: var(--muted); font-size: 0.8rem; margin-left: 8px; }
+  @media (max-width: 560px) { .row, .card.featured .row { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+<header><a class="back" href="index.html">&larr; all sheets</a>
+<h1>Regex</h1>
+<span class="sub">patterns, groups, and the flavor differences that bite</span></header>
+<div class="filter-wrap"><input id="filter" type="search" placeholder="Filter Regex…" aria-label="Filter commands"></div>
+<div class="grid">
+<section class="card featured"><h2>Groups &amp; replacement<span class="note">&mdash; capture text and reuse it</span></h2>
+<div class="row"><span class="keys"><code class="cmd">(...)</code></span><span class="desc">Capture group — remembers what it matched</span></div>
+<div class="row"><span class="keys"><code class="cmd">$1</code> or <code class="cmd">\1</code></span><span class="desc">Use a captured group in the replacement<small>$1 in VSCode/JS · \1 in vim, sed, and Python</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">(?:...)</code></span><span class="desc">Group without capturing — just for structure, keeps numbering clean</span></div>
+<div class="row"><span class="keys"><code class="cmd">(?&lt;name&gt;...)</code></span><span class="desc">Named group — refer to it as <code class="cmd">$&lt;name&gt;</code> or <code class="cmd">\k&lt;name&gt;</code></span></div>
+<div class="row"><span class="keys"><code class="cmd">(\w+), (\w+)</code> → <code class="cmd">$2 $1</code></span><span class="desc">Classic example: turn &quot;Elvevold, Ask&quot; into &quot;Ask Elvevold&quot;</span></div>
+<div class="row"><span class="keys"><code class="cmd">a|b</code></span><span class="desc">Alternation — match a or b<small>scope it with a group: gr(a|e)y</small></span></div>
+<div class="tip">In vim, plain parentheses are literal — write groups as <code class="cmd">\(...\)</code>, or start the pattern with <code class="cmd">\v</code> (&quot;very magic&quot;) to make regex behave like everywhere else: <code class="cmd">:%s/\v(\w+), (\w+)/\2 \1/</code></div>
+</section>
+<section class="card"><h2>Character classes</h2>
+<div class="row"><span class="keys"><code class="cmd">.</code></span><span class="desc">Any character (except newline)</span></div>
+<div class="row"><span class="keys"><code class="cmd">\d</code> / <code class="cmd">\D</code></span><span class="desc">Digit / not a digit</span></div>
+<div class="row"><span class="keys"><code class="cmd">\w</code> / <code class="cmd">\W</code></span><span class="desc">Word character (letters, digits, _) / not one<small>note: æøå usually count only when the engine is unicode-aware</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">\s</code> / <code class="cmd">\S</code></span><span class="desc">Whitespace (space, tab, newline) / not whitespace</span></div>
+<div class="row"><span class="keys"><code class="cmd">[abc]</code></span><span class="desc">Any one of a, b, c</span></div>
+<div class="row"><span class="keys"><code class="cmd">[^abc]</code></span><span class="desc">Anything except a, b, c</span></div>
+<div class="row"><span class="keys"><code class="cmd">[a-z0-9]</code></span><span class="desc">Ranges — lowercase letter or digit</span></div>
+</section>
+<section class="card"><h2>Quantifiers</h2>
+<div class="row"><span class="keys"><code class="cmd">*</code></span><span class="desc">Zero or more</span></div>
+<div class="row"><span class="keys"><code class="cmd">+</code></span><span class="desc">One or more</span></div>
+<div class="row"><span class="keys"><code class="cmd">?</code></span><span class="desc">Zero or one (optional)</span></div>
+<div class="row"><span class="keys"><code class="cmd">{3}</code></span><span class="desc">Exactly 3</span></div>
+<div class="row"><span class="keys"><code class="cmd">{2,5}</code></span><span class="desc">Between 2 and 5 (<code class="cmd">{2,}</code> = 2 or more)</span></div>
+<div class="row"><span class="keys"><code class="cmd">*?</code> / <code class="cmd">+?</code></span><span class="desc">Lazy version — match as little as possible<small>fixes the classic bug where &quot;.*&quot; swallows too much: &lt;.+?&gt; matches one HTML tag, &lt;.+&gt; matches the whole line</small></span></div>
+</section>
+<section class="card"><h2>Anchors &amp; boundaries</h2>
+<div class="row"><span class="keys"><code class="cmd">^</code> / <code class="cmd">$</code></span><span class="desc">Start / end of line</span></div>
+<div class="row"><span class="keys"><code class="cmd">\b</code></span><span class="desc">Word boundary — <code class="cmd">\bcat\b</code> matches cat but not category</span></div>
+<div class="row"><span class="keys"><code class="cmd">\B</code></span><span class="desc">Not a word boundary</span></div>
+</section>
+<section class="card"><h2>Lookarounds<span class="note">&mdash; match only if surrounded by…</span></h2>
+<div class="row"><span class="keys"><code class="cmd">(?=...)</code></span><span class="desc">Lookahead — followed by, without consuming it<small>\d+(?= kr) matches the number in &quot;250 kr&quot;</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">(?!...)</code></span><span class="desc">Negative lookahead — not followed by</span></div>
+<div class="row"><span class="keys"><code class="cmd">(?&lt;=...)</code></span><span class="desc">Lookbehind — preceded by<small>(?&lt;=NOK )\d+ matches the number in &quot;NOK 250&quot;</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">(?&lt;!...)</code></span><span class="desc">Negative lookbehind — not preceded by</span></div>
+</section>
+<section class="card"><h2>Flags &amp; flavors</h2>
+<div class="row"><span class="keys"><code class="cmd">i</code></span><span class="desc">Case-insensitive</span></div>
+<div class="row"><span class="keys"><code class="cmd">g</code></span><span class="desc">All matches, not just the first</span></div>
+<div class="row"><span class="keys"><code class="cmd">m</code></span><span class="desc">Multiline — ^ and $ match per line instead of per string</span></div>
+<div class="row"><span class="keys"><code class="cmd">s</code></span><span class="desc">Dot also matches newlines</span></div>
+<div class="row"><span class="keys">VSCode search box</span><span class="desc">JS flavor — use $1 in replacements, enable regex with the .* button</span></div>
+<div class="row"><span class="keys"><code class="cmd">grep -E</code> / <code class="cmd">grep -P</code></span><span class="desc">Extended regex / full PCRE (lookarounds need -P)</span></div>
+<div class="row"><span class="keys">vim</span><span class="desc">Its own dialect — prefix <code class="cmd">\v</code> to get normal behavior<small>without \v: escape ( ) { } + ? with backslashes</small></span></div>
+</section>
+<section class="card"><h2>Recipes</h2>
+<div class="row"><span class="keys"><code class="cmd">\s+$</code></span><span class="desc">Trailing whitespace (replace with nothing)</span></div>
+<div class="row"><span class="keys"><code class="cmd">^\s*$</code></span><span class="desc">Blank or whitespace-only lines</span></div>
+<div class="row"><span class="keys"><code class="cmd">-?\d+([.,]\d+)?</code></span><span class="desc">Number, optional decimals — comma or dot</span></div>
+<div class="row"><span class="keys"><code class="cmd">&quot;[^&quot;]*&quot;</code></span><span class="desc">A double-quoted string</span></div>
+<div class="row"><span class="keys"><code class="cmd">(\d{1,3}\.){3}\d{1,3}</code></span><span class="desc">IPv4-shaped address</span></div>
+<div class="row"><span class="keys"><code class="cmd">^(.*)$</code> → <code class="cmd">&quot;$1&quot;,</code></span><span class="desc">Wrap every line in quotes + trailing comma — quick way to turn a list into JSON/SQL</span></div>
+</section>
+</div>
+<p class="no-results hidden" id="noResults">No matches &mdash; try a different word.</p>
+</main>
+<script>
+  const filter = document.getElementById("filter");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  const noResults = document.getElementById("noResults");
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    let anyVisible = false;
+    for (const card of cards) {
+      const rows = Array.from(card.querySelectorAll(".row"));
+      const titleMatch = card.querySelector("h2").textContent.toLowerCase().includes(q);
+      let cardHasVisible = false;
+      for (const row of rows) {
+        const show = q === "" || titleMatch || row.textContent.toLowerCase().includes(q);
+        row.classList.toggle("hidden", !show);
+        if (show) cardHasVisible = true;
+      }
+      const tip = card.querySelector(".tip");
+      if (tip) tip.classList.toggle("hidden", q !== "" && !titleMatch);
+      card.classList.toggle("hidden", !cardHasVisible);
+      if (cardHasVisible) anyVisible = true;
+    }
+    noResults.classList.toggle("hidden", anyVisible);
+  });
+</script>
+</body>
+</html>

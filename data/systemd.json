@@ -1,0 +1,65 @@
+{
+  "title": "systemctl / journalctl",
+  "slug": "systemd",
+  "icon": "🐧",
+  "subtitle": "managing services and digging through logs on Linux servers",
+  "sections": [
+    {
+      "title": "journalctl",
+      "note": "finding the right logs fast",
+      "featured": true,
+      "rows": [
+        { "keys": "`journalctl -u nginx`", "desc": "All logs for one service" },
+        { "keys": "`journalctl -u nginx -f`", "desc": "Follow live, like tail -f — the one you'll use most" },
+        { "keys": "`journalctl -u nginx --since \"1 hour ago\"`", "desc": "Recent logs only", "sub": "also accepts \"yesterday\", \"today\", or timestamps like \"2026-07-22 14:00\"" },
+        { "keys": "`journalctl -u nginx -n 200 --no-pager`", "desc": "Last 200 lines, straight to the terminal — good for copy-paste" },
+        { "keys": "`journalctl -p err -b`", "desc": "Everything at error level or worse since boot", "sub": "levels: emerg, alert, crit, err, warning, notice, info, debug" },
+        { "keys": "`journalctl -u nginx -g \"timeout\"`", "desc": "Grep within a service's logs" },
+        { "keys": "`journalctl --disk-usage`", "desc": "How much space the journal is eating", "sub": "reclaim with journalctl --vacuum-time=2weeks" }
+      ],
+      "tip": "Flags combine freely: `journalctl -u api -p warning --since today -f` = follow today's warnings+errors for one service."
+    },
+    {
+      "title": "Service control",
+      "rows": [
+        { "keys": "`systemctl status nginx`", "desc": "Is it running, since when, recent log lines" },
+        { "keys": "`systemctl start` / `stop`", "desc": "Start / stop a service now" },
+        { "keys": "`systemctl restart nginx`", "desc": "Stop and start — after config changes" },
+        { "keys": "`systemctl reload nginx`", "desc": "Re-read config without dropping connections (if the service supports it)" },
+        { "keys": "`systemctl enable --now nginx`", "desc": "Start now AND start automatically at boot" },
+        { "keys": "`systemctl disable nginx`", "desc": "Stop starting at boot (doesn't stop it now)" },
+        { "keys": "`systemctl daemon-reload`", "desc": "Re-read unit files — required after editing a .service file" }
+      ],
+      "tip": "Most of these need `sudo`; status and journalctl usually work without (add yourself to the systemd-journal group if logs look empty)."
+    },
+    {
+      "title": "Inspecting",
+      "rows": [
+        { "keys": "`systemctl list-units --type=service`", "desc": "What's running (add --all to include stopped)" },
+        { "keys": "`systemctl --failed`", "desc": "Everything that has crashed or failed to start — first stop when a server misbehaves" },
+        { "keys": "`systemctl cat nginx`", "desc": "Show the unit file and where it lives" },
+        { "keys": "`systemctl edit nginx`", "desc": "Override settings safely in a drop-in file", "sub": "--full to edit the whole unit; survives package updates, unlike editing /lib directly" },
+        { "keys": "`systemctl is-active` / `is-enabled`", "desc": "Script-friendly yes/no answers" },
+        { "keys": "`systemctl list-timers`", "desc": "Scheduled jobs (systemd's cron) and when they fire next" }
+      ]
+    },
+    {
+      "title": "Boot & performance",
+      "rows": [
+        { "keys": "`journalctl -b -1`", "desc": "Logs from the previous boot — what happened before the crash/reboot" },
+        { "keys": "`journalctl -k`", "desc": "Kernel messages (like dmesg, but with timestamps)" },
+        { "keys": "`systemd-analyze blame`", "desc": "Which services made boot slow" },
+        { "keys": "`systemd-analyze critical-chain`", "desc": "The dependency chain that determined boot time" }
+      ]
+    },
+    {
+      "title": "User services",
+      "note": "run things without root",
+      "rows": [
+        { "keys": "`systemctl --user status myapp`", "desc": "All systemctl commands work with --user for per-user services", "sub": "units live in ~/.config/systemd/user/" },
+        { "keys": "`journalctl --user -u myapp`", "desc": "Logs for a user service" },
+        { "keys": "`loginctl enable-linger`", "desc": "Let your user services keep running after you log out" }
+      ]
+    }
+  ]
+}

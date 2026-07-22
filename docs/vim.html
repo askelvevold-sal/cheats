@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vim / Neovim — Cheat Sheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⌨️%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F3F5F4; --card: #FFFFFF; --ink: #1C2422; --muted: #5B6663;
+    --accent: #0E7466; --accent-soft: #0E74661A;
+    --key-bg: #FAFCFB; --key-border: #CDD6D3; --key-shadow: #B9C4C0;
+    --custom-bg: #FDF3E3; --custom-ink: #96570A;
+    --plugin-bg: #EDEAF8; --plugin-ink: #5B4AA8;
+    --rule: #E2E7E5; --code-bg: #EEF2F1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101615; --card: #18201E; --ink: #E4EAE8; --muted: #8B9793;
+      --accent: #4CC7B4; --accent-soft: #4CC7B41F;
+      --key-bg: #202A28; --key-border: #34423E; --key-shadow: #0B100F;
+      --custom-bg: #3A2C12; --custom-ink: #E8B15C;
+      --plugin-bg: #292344; --plugin-ink: #B3A5F0;
+      --rule: #26302D; --code-bg: #1F2927;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+  h1 { font-size: 1.5rem; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.9rem; }
+  a.back { color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-right: auto; order: -1; flex-basis: 100%; }
+  a.back:hover { text-decoration: underline; }
+  .filter-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 14px; }
+  #filter { width: 100%; padding: 10px 14px; font: inherit; color: var(--ink);
+            background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+  #filter:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #filter::placeholder { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+          gap: 16px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+          padding: 16px 18px 12px; }
+  .card.featured { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+  .card h2 { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .card h2 .note { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+  .row { display: grid; grid-template-columns: 168px 1fr; gap: 12px; padding: 5px 0;
+         border-top: 1px solid var(--rule); align-items: baseline; }
+  .row:first-of-type { border-top: none; }
+  .card.featured .row { grid-template-columns: 280px 1fr; }
+  .row .desc { color: var(--ink); }
+  .row .desc small { color: var(--muted); display: block; font-size: 0.82rem; }
+  kbd, code.cmd { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.86rem; }
+  kbd { display: inline-block; padding: 1px 7px 2px; background: var(--key-bg);
+        border: 1px solid var(--key-border); border-bottom-width: 2px;
+        border-bottom-color: var(--key-shadow); border-radius: 5px; white-space: nowrap; }
+  code.cmd { background: var(--code-bg); padding: 2px 7px; border-radius: 5px; }
+  .tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
+         padding: 1px 7px; border-radius: 99px; vertical-align: 2px; margin-left: 6px; }
+  .tag.custom { background: var(--custom-bg); color: var(--custom-ink); }
+  .tag.plugin { background: var(--plugin-bg); color: var(--plugin-ink); }
+  .tip { margin-top: 12px; padding: 9px 12px; background: var(--accent-soft);
+         border-radius: 7px; font-size: 0.86rem; color: var(--ink); }
+  .tip code.cmd { background: transparent; padding: 0; }
+  .hidden { display: none; }
+  .no-results { color: var(--muted); text-align: center; padding: 40px 0; }
+
+  /* index page */
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  a.sheet { display: block; background: var(--card); border: 1px solid var(--rule);
+            border-radius: 10px; padding: 18px; text-decoration: none; color: var(--ink); }
+  a.sheet:hover { border-color: var(--accent); }
+  a.sheet .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  a.sheet h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  a.sheet p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+  a.sheet .count { display: block; margin-top: 10px; color: var(--accent); font-size: 0.78rem;
+                   font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  #results { margin-bottom: 20px; }
+  .hit { display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+         padding: 9px 14px; margin-bottom: 6px; text-decoration: none; color: var(--ink); }
+  .hit:hover { border-color: var(--accent); }
+  .hit .where { color: var(--muted); font-size: 0.8rem; margin-left: 8px; }
+  @media (max-width: 560px) { .row, .card.featured .row { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+<header><a class="back" href="index.html">&larr; all sheets</a>
+<h1>Vim / Neovim</h1>
+<span class="sub">personalized — includes the Norwegian remaps and flash.nvim</span></header>
+<div class="filter-wrap"><input id="filter" type="search" placeholder="Filter Vim / Neovim…" aria-label="Filter commands"></div>
+<div class="grid">
+<section class="card featured"><h2>Search &amp; Replace<span class="note">&mdash; the one you keep googling</span></h2>
+<div class="row"><span class="keys"><code class="cmd">:%s/old/new/g</code></span><span class="desc">Replace old with new in the whole file<small>% = every line, g = every occurrence on each line (drop g to only replace the first per line)</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">:%s/old/new/gc</code></span><span class="desc">Same, but ask before each replacement<small>y = yes, n = skip, a = all remaining, q = quit</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">:s/old/new/g</code></span><span class="desc">Replace on the current line only</span></div>
+<div class="row"><span class="keys"><code class="cmd">:&#x27;&lt;,&#x27;&gt;s/old/new/g</code></span><span class="desc">Replace within a visual selection<small>select with <kbd>V</kbd> first, then press <kbd>ø</kbd> — the range fills in automatically</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">:10,25s/old/new/g</code></span><span class="desc">Replace on lines 10–25</span></div>
+<div class="row"><span class="keys"><code class="cmd">:.,+5s/old/new/g</code></span><span class="desc">Replace from the current line through the next 5 lines<small>pairs perfectly with relative line numbers — read the offset straight off the gutter; . = current line, -3,. would mean the 3 lines above through here</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">:%s/old/new/gi</code></span><span class="desc">Case-insensitive replace</span></div>
+<div class="tip">Remember: with your remap, all of these start with <kbd>ø</kbd> instead of <kbd>:</kbd>. The search part accepts regex — <code class="cmd">\(group\)</code> captures, <code class="cmd">\1</code> reuses it in the replacement.</div>
+</section>
+<section class="card"><h2>Norwegian remaps</h2>
+<div class="row"><span class="keys"><kbd>ø</kbd><span class="tag custom">custom</span></span><span class="desc">Command mode (same as <kbd>:</kbd>)</span></div>
+<div class="row"><span class="keys"><kbd>-</kbd><span class="tag custom">custom</span></span><span class="desc">Search (same as <kbd>/</kbd>)</span></div>
+<div class="row"><span class="keys"><kbd>æ</kbd><span class="tag custom">custom</span></span><span class="desc">Jump to end of line (same as <kbd>$</kbd>)</span></div>
+<div class="row"><span class="keys"><kbd>å</kbd><span class="tag custom">custom</span></span><span class="desc">Jump to first character of line (same as <kbd>^</kbd>)</span></div>
+<div class="tip">These work with operators too: <kbd>d</kbd><kbd>æ</kbd> deletes to end of line, <kbd>y</kbd><kbd>å</kbd> yanks to start.</div>
+</section>
+<section class="card"><h2>Flash.nvim<span class="note">&mdash; jump anywhere</span></h2>
+<div class="row"><span class="keys"><kbd>s</kbd> + 2 chars<span class="tag plugin">flash</span></span><span class="desc">Labels appear on every match — press a label to jump there</span></div>
+<div class="row"><span class="keys"><kbd>S</kbd><span class="tag plugin">flash</span></span><span class="desc">Label syntax nodes around cursor — select the block/function you&#x27;re in</span></div>
+<div class="row"><span class="keys"><kbd>d</kbd><kbd>s</kbd> + chars</span><span class="desc">Delete from cursor to the jump target<small>works with y, c too</small></span></div>
+<div class="row"><span class="keys"><kbd>f</kbd> / <kbd>t</kbd> + char</span><span class="desc">Jump onto / just before a character; repeat <kbd>f</kbd> to hop to next match</span></div>
+</section>
+<section class="card"><h2>Modes</h2>
+<div class="row"><span class="keys"><kbd>i</kbd> / <kbd>a</kbd></span><span class="desc">Insert before / after cursor</span></div>
+<div class="row"><span class="keys"><kbd>I</kbd> / <kbd>A</kbd></span><span class="desc">Insert at start / end of line</span></div>
+<div class="row"><span class="keys"><kbd>o</kbd> / <kbd>O</kbd></span><span class="desc">Open new line below / above</span></div>
+<div class="row"><span class="keys"><kbd>v</kbd> / <kbd>V</kbd></span><span class="desc">Visual mode (characters / whole lines)</span></div>
+<div class="row"><span class="keys"><kbd>Ctrl</kbd>+<kbd>v</kbd></span><span class="desc">Visual block — edit a column of text</span></div>
+<div class="row"><span class="keys"><kbd>Esc</kbd></span><span class="desc">Back to normal mode</span></div>
+</section>
+<section class="card"><h2>Moving around</h2>
+<div class="row"><span class="keys"><kbd>h</kbd> <kbd>j</kbd> <kbd>k</kbd> <kbd>l</kbd></span><span class="desc">Left, down, up, right</span></div>
+<div class="row"><span class="keys"><kbd>w</kbd> / <kbd>b</kbd></span><span class="desc">Next / previous word</span></div>
+<div class="row"><span class="keys"><kbd>e</kbd></span><span class="desc">End of word</span></div>
+<div class="row"><span class="keys"><kbd>0</kbd></span><span class="desc">Very start of line<small>you have å for first non-blank character</small></span></div>
+<div class="row"><span class="keys"><kbd>gg</kbd> / <kbd>G</kbd></span><span class="desc">Top / bottom of file</span></div>
+<div class="row"><span class="keys"><code class="cmd">42G</code> or <code class="cmd">:42</code></span><span class="desc">Go to line 42</span></div>
+<div class="row"><span class="keys"><kbd>%</kbd></span><span class="desc">Jump to matching bracket</span></div>
+<div class="row"><span class="keys"><kbd>{</kbd> / <kbd>}</kbd></span><span class="desc">Previous / next paragraph or block</span></div>
+<div class="row"><span class="keys"><kbd>Ctrl</kbd>+<kbd>d</kbd> / <kbd>u</kbd></span><span class="desc">Scroll half a page down / up</span></div>
+<div class="row"><span class="keys"><kbd>Ctrl</kbd>+<kbd>o</kbd> / <kbd>i</kbd></span><span class="desc">Jump back / forward through jump history</span></div>
+</section>
+<section class="card"><h2>Editing</h2>
+<div class="row"><span class="keys"><kbd>x</kbd></span><span class="desc">Delete character</span></div>
+<div class="row"><span class="keys"><kbd>dd</kbd> / <kbd>dw</kbd></span><span class="desc">Delete line / word<small>deleted text is yanked — paste it with p</small></span></div>
+<div class="row"><span class="keys"><kbd>D</kbd> / <kbd>C</kbd></span><span class="desc">Delete / change to end of line</span></div>
+<div class="row"><span class="keys"><kbd>cw</kbd> / <kbd>cc</kbd></span><span class="desc">Change word / whole line (delete + insert mode)</span></div>
+<div class="row"><span class="keys"><kbd>r</kbd> + char</span><span class="desc">Replace single character</span></div>
+<div class="row"><span class="keys"><kbd>yy</kbd> / <kbd>yw</kbd></span><span class="desc">Yank (copy) line / word</span></div>
+<div class="row"><span class="keys"><kbd>p</kbd> / <kbd>P</kbd></span><span class="desc">Paste after / before cursor</span></div>
+<div class="row"><span class="keys"><kbd>J</kbd></span><span class="desc">Join line below onto this one</span></div>
+<div class="row"><span class="keys"><kbd>u</kbd> / <kbd>Ctrl</kbd>+<kbd>r</kbd></span><span class="desc">Undo / redo</span></div>
+<div class="row"><span class="keys"><kbd>.</kbd></span><span class="desc">Repeat the last change — surprisingly powerful</span></div>
+</section>
+<section class="card"><h2>Text objects<span class="note">&mdash; use after d, c, y, v</span></h2>
+<div class="row"><span class="keys"><kbd>ciw</kbd></span><span class="desc">Change inner word — works anywhere inside the word</span></div>
+<div class="row"><span class="keys"><kbd>ci&quot;</kbd> / <kbd>ci&#x27;</kbd></span><span class="desc">Change inside quotes</span></div>
+<div class="row"><span class="keys"><kbd>ci(</kbd> / <kbd>ci{</kbd></span><span class="desc">Change inside parentheses / braces</span></div>
+<div class="row"><span class="keys"><kbd>cit</kbd></span><span class="desc">Change inside HTML/XML tag</span></div>
+<div class="row"><span class="keys"><kbd>dap</kbd></span><span class="desc">Delete a paragraph</span></div>
+<div class="row"><span class="keys"><kbd>ya(</kbd></span><span class="desc">Yank parentheses including the parens<small>i = inner, a = around</small></span></div>
+<div class="tip">Pattern: operator + i/a + object. Mix freely — <kbd>vi{</kbd> selects inside braces, <kbd>da&quot;</kbd> deletes a quoted string with its quotes.</div>
+</section>
+<section class="card"><h2>Search</h2>
+<div class="row"><span class="keys"><kbd>-</kbd>text<kbd>Enter</kbd></span><span class="desc">Search forward<small>your remap of /</small></span></div>
+<div class="row"><span class="keys"><kbd>?</kbd>text</span><span class="desc">Search backward</span></div>
+<div class="row"><span class="keys"><kbd>n</kbd> / <kbd>N</kbd></span><span class="desc">Next / previous match</span></div>
+<div class="row"><span class="keys"><kbd>*</kbd> / <kbd>#</kbd></span><span class="desc">Search for the word under the cursor, forward / backward</span></div>
+<div class="row"><span class="keys"><code class="cmd">:noh</code></span><span class="desc">Clear search highlighting</span></div>
+<div class="tip">Search is smart-case (your config): lowercase matches everything, any uppercase makes it exact.</div>
+</section>
+<section class="card"><h2>Visual mode tricks</h2>
+<div class="row"><span class="keys"><kbd>&gt;</kbd> / <kbd>&lt;</kbd></span><span class="desc">Indent / outdent selection<small>in normal mode: &gt;&gt; for one line</small></span></div>
+<div class="row"><span class="keys"><kbd>gu</kbd> / <kbd>gU</kbd></span><span class="desc">Lowercase / uppercase selection</span></div>
+<div class="row"><span class="keys"><kbd>=</kbd></span><span class="desc">Auto-format selection</span></div>
+<div class="row"><span class="keys"><kbd>gc</kbd></span><span class="desc">Toggle comment (also <kbd>gcc</kbd> for current line in normal mode)</span></div>
+<div class="row"><span class="keys"><kbd>o</kbd></span><span class="desc">Jump to the other end of the selection</span></div>
+</section>
+<section class="card"><h2>VSCode integration</h2>
+<div class="row"><span class="keys"><kbd>gd</kbd></span><span class="desc">Go to definition</span></div>
+<div class="row"><span class="keys"><kbd>gh</kbd> or <kbd>K</kbd></span><span class="desc">Show hover info</span></div>
+<div class="row"><span class="keys"><kbd>gq</kbd></span><span class="desc">Format selection</span></div>
+<div class="row"><span class="keys"><code class="cmd">:w</code></span><span class="desc">Save file (VSCode save)</span></div>
+<div class="row"><span class="keys"><kbd>Ctrl</kbd>+<kbd>o</kbd></span><span class="desc">Navigate back — handy after gd</span></div>
+</section>
+</div>
+<p class="no-results hidden" id="noResults">No matches &mdash; try a different word.</p>
+</main>
+<script>
+  const filter = document.getElementById("filter");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  const noResults = document.getElementById("noResults");
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    let anyVisible = false;
+    for (const card of cards) {
+      const rows = Array.from(card.querySelectorAll(".row"));
+      const titleMatch = card.querySelector("h2").textContent.toLowerCase().includes(q);
+      let cardHasVisible = false;
+      for (const row of rows) {
+        const show = q === "" || titleMatch || row.textContent.toLowerCase().includes(q);
+        row.classList.toggle("hidden", !show);
+        if (show) cardHasVisible = true;
+      }
+      const tip = card.querySelector(".tip");
+      if (tip) tip.classList.toggle("hidden", q !== "" && !titleMatch);
+      card.classList.toggle("hidden", !cardHasVisible);
+      if (cardHasVisible) anyVisible = true;
+    }
+    noResults.classList.toggle("hidden", anyVisible);
+  });
+</script>
+</body>
+</html>

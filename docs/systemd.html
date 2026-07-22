@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>systemctl / journalctl — Cheat Sheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐧%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F3F5F4; --card: #FFFFFF; --ink: #1C2422; --muted: #5B6663;
+    --accent: #0E7466; --accent-soft: #0E74661A;
+    --key-bg: #FAFCFB; --key-border: #CDD6D3; --key-shadow: #B9C4C0;
+    --custom-bg: #FDF3E3; --custom-ink: #96570A;
+    --plugin-bg: #EDEAF8; --plugin-ink: #5B4AA8;
+    --rule: #E2E7E5; --code-bg: #EEF2F1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101615; --card: #18201E; --ink: #E4EAE8; --muted: #8B9793;
+      --accent: #4CC7B4; --accent-soft: #4CC7B41F;
+      --key-bg: #202A28; --key-border: #34423E; --key-shadow: #0B100F;
+      --custom-bg: #3A2C12; --custom-ink: #E8B15C;
+      --plugin-bg: #292344; --plugin-ink: #B3A5F0;
+      --rule: #26302D; --code-bg: #1F2927;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+  h1 { font-size: 1.5rem; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.9rem; }
+  a.back { color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-right: auto; order: -1; flex-basis: 100%; }
+  a.back:hover { text-decoration: underline; }
+  .filter-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 14px; }
+  #filter { width: 100%; padding: 10px 14px; font: inherit; color: var(--ink);
+            background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+  #filter:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #filter::placeholder { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+          gap: 16px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+          padding: 16px 18px 12px; }
+  .card.featured { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+  .card h2 { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .card h2 .note { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+  .row { display: grid; grid-template-columns: 168px 1fr; gap: 12px; padding: 5px 0;
+         border-top: 1px solid var(--rule); align-items: baseline; }
+  .row:first-of-type { border-top: none; }
+  .card.featured .row { grid-template-columns: 280px 1fr; }
+  .row .desc { color: var(--ink); }
+  .row .desc small { color: var(--muted); display: block; font-size: 0.82rem; }
+  kbd, code.cmd { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.86rem; }
+  kbd { display: inline-block; padding: 1px 7px 2px; background: var(--key-bg);
+        border: 1px solid var(--key-border); border-bottom-width: 2px;
+        border-bottom-color: var(--key-shadow); border-radius: 5px; white-space: nowrap; }
+  code.cmd { background: var(--code-bg); padding: 2px 7px; border-radius: 5px; }
+  .tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
+         padding: 1px 7px; border-radius: 99px; vertical-align: 2px; margin-left: 6px; }
+  .tag.custom { background: var(--custom-bg); color: var(--custom-ink); }
+  .tag.plugin { background: var(--plugin-bg); color: var(--plugin-ink); }
+  .tip { margin-top: 12px; padding: 9px 12px; background: var(--accent-soft);
+         border-radius: 7px; font-size: 0.86rem; color: var(--ink); }
+  .tip code.cmd { background: transparent; padding: 0; }
+  .hidden { display: none; }
+  .no-results { color: var(--muted); text-align: center; padding: 40px 0; }
+
+  /* index page */
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  a.sheet { display: block; background: var(--card); border: 1px solid var(--rule);
+            border-radius: 10px; padding: 18px; text-decoration: none; color: var(--ink); }
+  a.sheet:hover { border-color: var(--accent); }
+  a.sheet .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  a.sheet h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  a.sheet p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+  a.sheet .count { display: block; margin-top: 10px; color: var(--accent); font-size: 0.78rem;
+                   font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  #results { margin-bottom: 20px; }
+  .hit { display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+         padding: 9px 14px; margin-bottom: 6px; text-decoration: none; color: var(--ink); }
+  .hit:hover { border-color: var(--accent); }
+  .hit .where { color: var(--muted); font-size: 0.8rem; margin-left: 8px; }
+  @media (max-width: 560px) { .row, .card.featured .row { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+<header><a class="back" href="index.html">&larr; all sheets</a>
+<h1>systemctl / journalctl</h1>
+<span class="sub">managing services and digging through logs on Linux servers</span></header>
+<div class="filter-wrap"><input id="filter" type="search" placeholder="Filter systemctl / journalctl…" aria-label="Filter commands"></div>
+<div class="grid">
+<section class="card featured"><h2>journalctl<span class="note">&mdash; finding the right logs fast</span></h2>
+<div class="row"><span class="keys"><code class="cmd">journalctl -u nginx</code></span><span class="desc">All logs for one service</span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl -u nginx -f</code></span><span class="desc">Follow live, like tail -f — the one you&#x27;ll use most</span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl -u nginx --since &quot;1 hour ago&quot;</code></span><span class="desc">Recent logs only<small>also accepts &quot;yesterday&quot;, &quot;today&quot;, or timestamps like &quot;2026-07-22 14:00&quot;</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl -u nginx -n 200 --no-pager</code></span><span class="desc">Last 200 lines, straight to the terminal — good for copy-paste</span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl -p err -b</code></span><span class="desc">Everything at error level or worse since boot<small>levels: emerg, alert, crit, err, warning, notice, info, debug</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl -u nginx -g &quot;timeout&quot;</code></span><span class="desc">Grep within a service&#x27;s logs</span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl --disk-usage</code></span><span class="desc">How much space the journal is eating<small>reclaim with journalctl --vacuum-time=2weeks</small></span></div>
+<div class="tip">Flags combine freely: <code class="cmd">journalctl -u api -p warning --since today -f</code> = follow today&#x27;s warnings+errors for one service.</div>
+</section>
+<section class="card"><h2>Service control</h2>
+<div class="row"><span class="keys"><code class="cmd">systemctl status nginx</code></span><span class="desc">Is it running, since when, recent log lines</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl start</code> / <code class="cmd">stop</code></span><span class="desc">Start / stop a service now</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl restart nginx</code></span><span class="desc">Stop and start — after config changes</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl reload nginx</code></span><span class="desc">Re-read config without dropping connections (if the service supports it)</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl enable --now nginx</code></span><span class="desc">Start now AND start automatically at boot</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl disable nginx</code></span><span class="desc">Stop starting at boot (doesn&#x27;t stop it now)</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl daemon-reload</code></span><span class="desc">Re-read unit files — required after editing a .service file</span></div>
+<div class="tip">Most of these need <code class="cmd">sudo</code>; status and journalctl usually work without (add yourself to the systemd-journal group if logs look empty).</div>
+</section>
+<section class="card"><h2>Inspecting</h2>
+<div class="row"><span class="keys"><code class="cmd">systemctl list-units --type=service</code></span><span class="desc">What&#x27;s running (add --all to include stopped)</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl --failed</code></span><span class="desc">Everything that has crashed or failed to start — first stop when a server misbehaves</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl cat nginx</code></span><span class="desc">Show the unit file and where it lives</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl edit nginx</code></span><span class="desc">Override settings safely in a drop-in file<small>--full to edit the whole unit; survives package updates, unlike editing /lib directly</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl is-active</code> / <code class="cmd">is-enabled</code></span><span class="desc">Script-friendly yes/no answers</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemctl list-timers</code></span><span class="desc">Scheduled jobs (systemd&#x27;s cron) and when they fire next</span></div>
+</section>
+<section class="card"><h2>Boot &amp; performance</h2>
+<div class="row"><span class="keys"><code class="cmd">journalctl -b -1</code></span><span class="desc">Logs from the previous boot — what happened before the crash/reboot</span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl -k</code></span><span class="desc">Kernel messages (like dmesg, but with timestamps)</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemd-analyze blame</code></span><span class="desc">Which services made boot slow</span></div>
+<div class="row"><span class="keys"><code class="cmd">systemd-analyze critical-chain</code></span><span class="desc">The dependency chain that determined boot time</span></div>
+</section>
+<section class="card"><h2>User services<span class="note">&mdash; run things without root</span></h2>
+<div class="row"><span class="keys"><code class="cmd">systemctl --user status myapp</code></span><span class="desc">All systemctl commands work with --user for per-user services<small>units live in ~/.config/systemd/user/</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">journalctl --user -u myapp</code></span><span class="desc">Logs for a user service</span></div>
+<div class="row"><span class="keys"><code class="cmd">loginctl enable-linger</code></span><span class="desc">Let your user services keep running after you log out</span></div>
+</section>
+</div>
+<p class="no-results hidden" id="noResults">No matches &mdash; try a different word.</p>
+</main>
+<script>
+  const filter = document.getElementById("filter");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  const noResults = document.getElementById("noResults");
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    let anyVisible = false;
+    for (const card of cards) {
+      const rows = Array.from(card.querySelectorAll(".row"));
+      const titleMatch = card.querySelector("h2").textContent.toLowerCase().includes(q);
+      let cardHasVisible = false;
+      for (const row of rows) {
+        const show = q === "" || titleMatch || row.textContent.toLowerCase().includes(q);
+        row.classList.toggle("hidden", !show);
+        if (show) cardHasVisible = true;
+      }
+      const tip = card.querySelector(".tip");
+      if (tip) tip.classList.toggle("hidden", q !== "" && !titleMatch);
+      card.classList.toggle("hidden", !cardHasVisible);
+      if (cardHasVisible) anyVisible = true;
+    }
+    noResults.classList.toggle("hidden", anyVisible);
+  });
+</script>
+</body>
+</html>

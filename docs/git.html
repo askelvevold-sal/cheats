@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git — Cheat Sheet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F3F5F4; --card: #FFFFFF; --ink: #1C2422; --muted: #5B6663;
+    --accent: #0E7466; --accent-soft: #0E74661A;
+    --key-bg: #FAFCFB; --key-border: #CDD6D3; --key-shadow: #B9C4C0;
+    --custom-bg: #FDF3E3; --custom-ink: #96570A;
+    --plugin-bg: #EDEAF8; --plugin-ink: #5B4AA8;
+    --rule: #E2E7E5; --code-bg: #EEF2F1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101615; --card: #18201E; --ink: #E4EAE8; --muted: #8B9793;
+      --accent: #4CC7B4; --accent-soft: #4CC7B41F;
+      --key-bg: #202A28; --key-border: #34423E; --key-shadow: #0B100F;
+      --custom-bg: #3A2C12; --custom-ink: #E8B15C;
+      --plugin-bg: #292344; --plugin-ink: #B3A5F0;
+      --rule: #26302D; --code-bg: #1F2927;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-bottom: 6px; }
+  h1 { font-size: 1.5rem; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.9rem; }
+  a.back { color: var(--accent); text-decoration: none; font-size: 0.9rem; margin-right: auto; order: -1; flex-basis: 100%; }
+  a.back:hover { text-decoration: underline; }
+  .filter-wrap { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 14px; }
+  #filter { width: 100%; padding: 10px 14px; font: inherit; color: var(--ink);
+            background: var(--card); border: 1px solid var(--rule); border-radius: 8px; }
+  #filter:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #filter::placeholder { color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+          gap: 16px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
+          padding: 16px 18px 12px; }
+  .card.featured { grid-column: 1 / -1; border-left: 3px solid var(--accent); }
+  .card h2 { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.08em;
+             text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .card h2 .note { color: var(--muted); font-weight: 400; letter-spacing: 0; text-transform: none; margin-left: 6px; }
+  .row { display: grid; grid-template-columns: 168px 1fr; gap: 12px; padding: 5px 0;
+         border-top: 1px solid var(--rule); align-items: baseline; }
+  .row:first-of-type { border-top: none; }
+  .card.featured .row { grid-template-columns: 280px 1fr; }
+  .row .desc { color: var(--ink); }
+  .row .desc small { color: var(--muted); display: block; font-size: 0.82rem; }
+  kbd, code.cmd { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; font-size: 0.86rem; }
+  kbd { display: inline-block; padding: 1px 7px 2px; background: var(--key-bg);
+        border: 1px solid var(--key-border); border-bottom-width: 2px;
+        border-bottom-color: var(--key-shadow); border-radius: 5px; white-space: nowrap; }
+  code.cmd { background: var(--code-bg); padding: 2px 7px; border-radius: 5px; }
+  .tag { display: inline-block; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.04em;
+         padding: 1px 7px; border-radius: 99px; vertical-align: 2px; margin-left: 6px; }
+  .tag.custom { background: var(--custom-bg); color: var(--custom-ink); }
+  .tag.plugin { background: var(--plugin-bg); color: var(--plugin-ink); }
+  .tip { margin-top: 12px; padding: 9px 12px; background: var(--accent-soft);
+         border-radius: 7px; font-size: 0.86rem; color: var(--ink); }
+  .tip code.cmd { background: transparent; padding: 0; }
+  .hidden { display: none; }
+  .no-results { color: var(--muted); text-align: center; padding: 40px 0; }
+
+  /* index page */
+  .sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  a.sheet { display: block; background: var(--card); border: 1px solid var(--rule);
+            border-radius: 10px; padding: 18px; text-decoration: none; color: var(--ink); }
+  a.sheet:hover { border-color: var(--accent); }
+  a.sheet .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+  a.sheet h2 { font-size: 1.05rem; margin: 0 0 4px; }
+  a.sheet p { margin: 0; color: var(--muted); font-size: 0.86rem; }
+  a.sheet .count { display: block; margin-top: 10px; color: var(--accent); font-size: 0.78rem;
+                   font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  #results { margin-bottom: 20px; }
+  .hit { display: block; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+         padding: 9px 14px; margin-bottom: 6px; text-decoration: none; color: var(--ink); }
+  .hit:hover { border-color: var(--accent); }
+  .hit .where { color: var(--muted); font-size: 0.8rem; margin-left: 8px; }
+  @media (max-width: 560px) { .row, .card.featured .row { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<main>
+<header><a class="back" href="index.html">&larr; all sheets</a>
+<h1>Git</h1>
+<span class="sub">daily flow, branches, and how to undo almost anything</span></header>
+<div class="filter-wrap"><input id="filter" type="search" placeholder="Filter Git…" aria-label="Filter commands"></div>
+<div class="grid">
+<section class="card featured"><h2>Undoing things<span class="note">&mdash; the ones everyone googles</span></h2>
+<div class="row"><span class="keys"><code class="cmd">git restore &lt;file&gt;</code></span><span class="desc">Throw away uncommitted changes to a file<small>modern replacement for git checkout -- &lt;file&gt;</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git restore --staged &lt;file&gt;</code></span><span class="desc">Unstage a file, but keep the changes in place</span></div>
+<div class="row"><span class="keys"><code class="cmd">git commit --amend</code></span><span class="desc">Add staged changes to the last commit, or fix its message<small>only amend commits you haven&#x27;t pushed yet</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git reset --soft HEAD~1</code></span><span class="desc">Undo the last commit but keep all its changes staged<small>great for &quot;committed too early&quot;</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git reset --hard HEAD~1</code></span><span class="desc">Delete the last commit AND its changes<small>destructive — the changes are gone from the working tree</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git revert &lt;sha&gt;</code></span><span class="desc">Undo a pushed commit safely, by creating a new opposite commit</span></div>
+<div class="row"><span class="keys"><code class="cmd">git reflog</code></span><span class="desc">Show everywhere HEAD has been — find &quot;lost&quot; commits after a bad reset<small>then git reset --hard &lt;sha&gt; to go back to any of them</small></span></div>
+<div class="tip">Rule of thumb: already pushed → <code class="cmd">git revert</code>. Not pushed yet → <code class="cmd">git reset</code> or <code class="cmd">--amend</code>. Panic → <code class="cmd">git reflog</code>; almost nothing is truly lost.</div>
+</section>
+<section class="card"><h2>Daily flow</h2>
+<div class="row"><span class="keys"><code class="cmd">git status</code></span><span class="desc">What&#x27;s changed, staged, and untracked</span></div>
+<div class="row"><span class="keys"><code class="cmd">git add -p</code></span><span class="desc">Stage interactively, hunk by hunk — review while you stage<small>y = stage hunk, n = skip, s = split into smaller hunks</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git add .</code></span><span class="desc">Stage everything in the current directory</span></div>
+<div class="row"><span class="keys"><code class="cmd">git commit -m &quot;message&quot;</code></span><span class="desc">Commit what&#x27;s staged</span></div>
+<div class="row"><span class="keys"><code class="cmd">git push</code></span><span class="desc">Upload commits to the remote</span></div>
+<div class="row"><span class="keys"><code class="cmd">git pull</code></span><span class="desc">Fetch remote changes and merge them in</span></div>
+<div class="row"><span class="keys"><code class="cmd">git clone &lt;url&gt;</code></span><span class="desc">Copy a repository to this machine</span></div>
+</section>
+<section class="card"><h2>Branches</h2>
+<div class="row"><span class="keys"><code class="cmd">git switch -c new-branch</code></span><span class="desc">Create a branch and move to it<small>modern replacement for git checkout -b</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git switch main</code></span><span class="desc">Move to an existing branch</span></div>
+<div class="row"><span class="keys"><code class="cmd">git branch</code></span><span class="desc">List local branches (<code class="cmd">-a</code> includes remote ones)</span></div>
+<div class="row"><span class="keys"><code class="cmd">git merge feature</code></span><span class="desc">Merge a branch into the current one</span></div>
+<div class="row"><span class="keys"><code class="cmd">git rebase main</code></span><span class="desc">Replay your branch&#x27;s commits on top of main<small>cleaner history than merge; avoid on branches others also work on</small></span></div>
+<div class="row"><span class="keys"><code class="cmd">git push -u origin new-branch</code></span><span class="desc">First push of a new branch (sets up tracking)</span></div>
+<div class="row"><span class="keys"><code class="cmd">git branch -d old-branch</code></span><span class="desc">Delete a merged branch (<code class="cmd">-D</code> forces)</span></div>
+</section>
+<section class="card"><h2>Stash<span class="note">&mdash; shelve work in progress</span></h2>
+<div class="row"><span class="keys"><code class="cmd">git stash</code></span><span class="desc">Put uncommitted changes aside, restoring a clean tree</span></div>
+<div class="row"><span class="keys"><code class="cmd">git stash pop</code></span><span class="desc">Bring the most recent stash back and drop it</span></div>
+<div class="row"><span class="keys"><code class="cmd">git stash push -m &quot;wip: login&quot;</code></span><span class="desc">Stash with a label so you can find it again</span></div>
+<div class="row"><span class="keys"><code class="cmd">git stash list</code></span><span class="desc">See all stashes</span></div>
+<div class="row"><span class="keys"><code class="cmd">git stash apply stash@{1}</code></span><span class="desc">Restore a specific stash without dropping it</span></div>
+</section>
+<section class="card"><h2>Looking around</h2>
+<div class="row"><span class="keys"><code class="cmd">git log --oneline --graph --all</code></span><span class="desc">Compact history with branch structure</span></div>
+<div class="row"><span class="keys"><code class="cmd">git diff</code></span><span class="desc">Unstaged changes (<code class="cmd">--staged</code> for what&#x27;s about to be committed)</span></div>
+<div class="row"><span class="keys"><code class="cmd">git show &lt;sha&gt;</code></span><span class="desc">What a specific commit changed</span></div>
+<div class="row"><span class="keys"><code class="cmd">git blame &lt;file&gt;</code></span><span class="desc">Who last touched each line, and in which commit</span></div>
+<div class="row"><span class="keys"><code class="cmd">git log -p &lt;file&gt;</code></span><span class="desc">Every change ever made to one file</span></div>
+<div class="row"><span class="keys"><code class="cmd">git log --grep=&quot;login&quot;</code></span><span class="desc">Find commits by message</span></div>
+</section>
+<section class="card"><h2>GitHub CLI</h2>
+<div class="row"><span class="keys"><code class="cmd">gh repo clone owner/repo</code></span><span class="desc">Clone by name — no URL needed</span></div>
+<div class="row"><span class="keys"><code class="cmd">gh pr create --fill</code></span><span class="desc">Open a pull request from the current branch, title from commits</span></div>
+<div class="row"><span class="keys"><code class="cmd">gh pr checkout 42</code></span><span class="desc">Check out someone&#x27;s PR locally to try it</span></div>
+<div class="row"><span class="keys"><code class="cmd">gh pr view --web</code></span><span class="desc">Open the current branch&#x27;s PR in the browser</span></div>
+<div class="row"><span class="keys"><code class="cmd">gh repo view --web</code></span><span class="desc">Open the repo page in the browser</span></div>
+</section>
+</div>
+<p class="no-results hidden" id="noResults">No matches &mdash; try a different word.</p>
+</main>
+<script>
+  const filter = document.getElementById("filter");
+  const cards = Array.from(document.querySelectorAll(".card"));
+  const noResults = document.getElementById("noResults");
+  filter.addEventListener("input", () => {
+    const q = filter.value.trim().toLowerCase();
+    let anyVisible = false;
+    for (const card of cards) {
+      const rows = Array.from(card.querySelectorAll(".row"));
+      const titleMatch = card.querySelector("h2").textContent.toLowerCase().includes(q);
+      let cardHasVisible = false;
+      for (const row of rows) {
+        const show = q === "" || titleMatch || row.textContent.toLowerCase().includes(q);
+        row.classList.toggle("hidden", !show);
+        if (show) cardHasVisible = true;
+      }
+      const tip = card.querySelector(".tip");
+      if (tip) tip.classList.toggle("hidden", q !== "" && !titleMatch);
+      card.classList.toggle("hidden", !cardHasVisible);
+      if (cardHasVisible) anyVisible = true;
+    }
+    noResults.classList.toggle("hidden", anyVisible);
+  });
+</script>
+</body>
+</html>

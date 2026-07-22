@@ -1,0 +1,79 @@
+{
+  "title": "Git",
+  "slug": "git",
+  "icon": "🌿",
+  "subtitle": "daily flow, branches, and how to undo almost anything",
+  "sections": [
+    {
+      "title": "Undoing things",
+      "note": "the ones everyone googles",
+      "featured": true,
+      "rows": [
+        { "keys": "`git restore <file>`", "desc": "Throw away uncommitted changes to a file", "sub": "modern replacement for git checkout -- <file>" },
+        { "keys": "`git restore --staged <file>`", "desc": "Unstage a file, but keep the changes in place" },
+        { "keys": "`git commit --amend`", "desc": "Add staged changes to the last commit, or fix its message", "sub": "only amend commits you haven't pushed yet" },
+        { "keys": "`git reset --soft HEAD~1`", "desc": "Undo the last commit but keep all its changes staged", "sub": "great for \"committed too early\"" },
+        { "keys": "`git reset --hard HEAD~1`", "desc": "Delete the last commit AND its changes", "sub": "destructive — the changes are gone from the working tree" },
+        { "keys": "`git revert <sha>`", "desc": "Undo a pushed commit safely, by creating a new opposite commit" },
+        { "keys": "`git reflog`", "desc": "Show everywhere HEAD has been — find \"lost\" commits after a bad reset", "sub": "then git reset --hard <sha> to go back to any of them" }
+      ],
+      "tip": "Rule of thumb: already pushed → `git revert`. Not pushed yet → `git reset` or `--amend`. Panic → `git reflog`; almost nothing is truly lost."
+    },
+    {
+      "title": "Daily flow",
+      "rows": [
+        { "keys": "`git status`", "desc": "What's changed, staged, and untracked" },
+        { "keys": "`git add -p`", "desc": "Stage interactively, hunk by hunk — review while you stage", "sub": "y = stage hunk, n = skip, s = split into smaller hunks" },
+        { "keys": "`git add .`", "desc": "Stage everything in the current directory" },
+        { "keys": "`git commit -m \"message\"`", "desc": "Commit what's staged" },
+        { "keys": "`git push`", "desc": "Upload commits to the remote" },
+        { "keys": "`git pull`", "desc": "Fetch remote changes and merge them in" },
+        { "keys": "`git clone <url>`", "desc": "Copy a repository to this machine" }
+      ]
+    },
+    {
+      "title": "Branches",
+      "rows": [
+        { "keys": "`git switch -c new-branch`", "desc": "Create a branch and move to it", "sub": "modern replacement for git checkout -b" },
+        { "keys": "`git switch main`", "desc": "Move to an existing branch" },
+        { "keys": "`git branch`", "desc": "List local branches (`-a` includes remote ones)" },
+        { "keys": "`git merge feature`", "desc": "Merge a branch into the current one" },
+        { "keys": "`git rebase main`", "desc": "Replay your branch's commits on top of main", "sub": "cleaner history than merge; avoid on branches others also work on" },
+        { "keys": "`git push -u origin new-branch`", "desc": "First push of a new branch (sets up tracking)" },
+        { "keys": "`git branch -d old-branch`", "desc": "Delete a merged branch (`-D` forces)" }
+      ]
+    },
+    {
+      "title": "Stash",
+      "note": "shelve work in progress",
+      "rows": [
+        { "keys": "`git stash`", "desc": "Put uncommitted changes aside, restoring a clean tree" },
+        { "keys": "`git stash pop`", "desc": "Bring the most recent stash back and drop it" },
+        { "keys": "`git stash push -m \"wip: login\"`", "desc": "Stash with a label so you can find it again" },
+        { "keys": "`git stash list`", "desc": "See all stashes" },
+        { "keys": "`git stash apply stash@{1}`", "desc": "Restore a specific stash without dropping it" }
+      ]
+    },
+    {
+      "title": "Looking around",
+      "rows": [
+        { "keys": "`git log --oneline --graph --all`", "desc": "Compact history with branch structure" },
+        { "keys": "`git diff`", "desc": "Unstaged changes (`--staged` for what's about to be committed)" },
+        { "keys": "`git show <sha>`", "desc": "What a specific commit changed" },
+        { "keys": "`git blame <file>`", "desc": "Who last touched each line, and in which commit" },
+        { "keys": "`git log -p <file>`", "desc": "Every change ever made to one file" },
+        { "keys": "`git log --grep=\"login\"`", "desc": "Find commits by message" }
+      ]
+    },
+    {
+      "title": "GitHub CLI",
+      "rows": [
+        { "keys": "`gh repo clone owner/repo`", "desc": "Clone by name — no URL needed" },
+        { "keys": "`gh pr create --fill`", "desc": "Open a pull request from the current branch, title from commits" },
+        { "keys": "`gh pr checkout 42`", "desc": "Check out someone's PR locally to try it" },
+        { "keys": "`gh pr view --web`", "desc": "Open the current branch's PR in the browser" },
+        { "keys": "`gh repo view --web`", "desc": "Open the repo page in the browser" }
+      ]
+    }
+  ]
+}

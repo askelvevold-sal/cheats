@@ -1,0 +1,86 @@
+{
+  "title": "Regex",
+  "slug": "regex",
+  "icon": "🔍",
+  "subtitle": "patterns, groups, and the flavor differences that bite",
+  "sections": [
+    {
+      "title": "Groups & replacement",
+      "note": "capture text and reuse it",
+      "featured": true,
+      "rows": [
+        { "keys": "`(...)`", "desc": "Capture group — remembers what it matched" },
+        { "keys": "`$1` or `\\1`", "desc": "Use a captured group in the replacement", "sub": "$1 in VSCode/JS · \\1 in vim, sed, and Python" },
+        { "keys": "`(?:...)`", "desc": "Group without capturing — just for structure, keeps numbering clean" },
+        { "keys": "`(?<name>...)`", "desc": "Named group — refer to it as `$<name>` or `\\k<name>`" },
+        { "keys": "`(\\w+), (\\w+)` → `$2 $1`", "desc": "Classic example: turn \"Elvevold, Ask\" into \"Ask Elvevold\"" },
+        { "keys": "`a|b`", "desc": "Alternation — match a or b", "sub": "scope it with a group: gr(a|e)y" }
+      ],
+      "tip": "In vim, plain parentheses are literal — write groups as `\\(...\\)`, or start the pattern with `\\v` (\"very magic\") to make regex behave like everywhere else: `:%s/\\v(\\w+), (\\w+)/\\2 \\1/`"
+    },
+    {
+      "title": "Character classes",
+      "rows": [
+        { "keys": "`.`", "desc": "Any character (except newline)" },
+        { "keys": "`\\d` / `\\D`", "desc": "Digit / not a digit" },
+        { "keys": "`\\w` / `\\W`", "desc": "Word character (letters, digits, _) / not one", "sub": "note: æøå usually count only when the engine is unicode-aware" },
+        { "keys": "`\\s` / `\\S`", "desc": "Whitespace (space, tab, newline) / not whitespace" },
+        { "keys": "`[abc]`", "desc": "Any one of a, b, c" },
+        { "keys": "`[^abc]`", "desc": "Anything except a, b, c" },
+        { "keys": "`[a-z0-9]`", "desc": "Ranges — lowercase letter or digit" }
+      ]
+    },
+    {
+      "title": "Quantifiers",
+      "rows": [
+        { "keys": "`*`", "desc": "Zero or more" },
+        { "keys": "`+`", "desc": "One or more" },
+        { "keys": "`?`", "desc": "Zero or one (optional)" },
+        { "keys": "`{3}`", "desc": "Exactly 3" },
+        { "keys": "`{2,5}`", "desc": "Between 2 and 5 (`{2,}` = 2 or more)" },
+        { "keys": "`*?` / `+?`", "desc": "Lazy version — match as little as possible", "sub": "fixes the classic bug where \".*\" swallows too much: <.+?> matches one HTML tag, <.+> matches the whole line" }
+      ]
+    },
+    {
+      "title": "Anchors & boundaries",
+      "rows": [
+        { "keys": "`^` / `$`", "desc": "Start / end of line" },
+        { "keys": "`\\b`", "desc": "Word boundary — `\\bcat\\b` matches cat but not category" },
+        { "keys": "`\\B`", "desc": "Not a word boundary" }
+      ]
+    },
+    {
+      "title": "Lookarounds",
+      "note": "match only if surrounded by…",
+      "rows": [
+        { "keys": "`(?=...)`", "desc": "Lookahead — followed by, without consuming it", "sub": "\\d+(?= kr) matches the number in \"250 kr\"" },
+        { "keys": "`(?!...)`", "desc": "Negative lookahead — not followed by" },
+        { "keys": "`(?<=...)`", "desc": "Lookbehind — preceded by", "sub": "(?<=NOK )\\d+ matches the number in \"NOK 250\"" },
+        { "keys": "`(?<!...)`", "desc": "Negative lookbehind — not preceded by" }
+      ]
+    },
+    {
+      "title": "Flags & flavors",
+      "rows": [
+        { "keys": "`i`", "desc": "Case-insensitive" },
+        { "keys": "`g`", "desc": "All matches, not just the first" },
+        { "keys": "`m`", "desc": "Multiline — ^ and $ match per line instead of per string" },
+        { "keys": "`s`", "desc": "Dot also matches newlines" },
+        { "keys": "VSCode search box", "desc": "JS flavor — use $1 in replacements, enable regex with the .* button" },
+        { "keys": "`grep -E` / `grep -P`", "desc": "Extended regex / full PCRE (lookarounds need -P)" },
+        { "keys": "vim", "desc": "Its own dialect — prefix `\\v` to get normal behavior", "sub": "without \\v: escape ( ) { } + ? with backslashes" }
+      ]
+    },
+    {
+      "title": "Recipes",
+      "rows": [
+        { "keys": "`\\s+$`", "desc": "Trailing whitespace (replace with nothing)" },
+        { "keys": "`^\\s*$`", "desc": "Blank or whitespace-only lines" },
+        { "keys": "`-?\\d+([.,]\\d+)?`", "desc": "Number, optional decimals — comma or dot" },
+        { "keys": "`\"[^\"]*\"`", "desc": "A double-quoted string" },
+        { "keys": "`(\\d{1,3}\\.){3}\\d{1,3}`", "desc": "IPv4-shaped address" },
+        { "keys": "`^(.*)$` → `\"$1\",`", "desc": "Wrap every line in quotes + trailing comma — quick way to turn a list into JSON/SQL" }
+      ]
+    }
+  ]
+}
