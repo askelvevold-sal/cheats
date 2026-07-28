@@ -28,9 +28,11 @@
         { "keys": "[[æ]]", "tag": "custom", "desc": "Jump to end of line (same as [[$]])" },
         { "keys": "[[å]]", "tag": "custom", "desc": "Jump to first character of line (same as [[^]])" },
         { "keys": "[[']]", "tag": "custom", "desc": "Register prefix (same as [[\"]])", "sub": "'ayy yanks the line into register a, 'ap pastes it back — both register keys now live on one key" },
-        { "keys": "[[*]]", "tag": "custom", "desc": "Run macro (same as [[@]]) — [[Shift]]+[[']] on your layout", "sub": "record with qa … q, replay with *a, repeat the last macro with **" }
+        { "keys": "[[*]]", "tag": "custom", "desc": "Run macro (same as [[@]]) — [[Shift]]+[[']] on your layout", "sub": "record with qa … q, replay with *a, repeat the last macro with **" },
+        { "keys": "[[+]]", "tag": "custom", "desc": "Search the word under the cursor (vanilla [[*]])" },
+        { "keys": "[[?]]", "tag": "custom", "desc": "Same, backward (vanilla [[#]]) — [[Shift]]+[[+]]" }
       ],
-      "tip": "These work with operators too: [[d]][[æ]] deletes to end of line, [[y]][[å]] yanks to start. Trade-offs: [[']] no longer jumps to marks, and [[*]] no longer searches the word under the cursor ([[#]] still does, backward)."
+      "tip": "These work with operators too: [[d]][[æ]] deletes to end of line, [[y]][[å]] yanks to start. Only real trade-off left: [[']] no longer jumps to marks. The search cluster: [[-]]/[[_]] type a search, [[+]]/[[?]] search the word you're on."
     },
     {
       "title": "Flash.nvim",
@@ -115,7 +117,7 @@
         { "keys": "[[-]]text[[Enter]]", "desc": "Search forward", "sub": "your remap of /" },
         { "keys": "[[_]]text[[Enter]]", "desc": "Search backward", "sub": "your remap of ?" },
         { "keys": "[[n]] / [[N]]", "desc": "Next / previous match" },
-        { "keys": "[[#]]", "desc": "Search for the word under the cursor", "sub": "searches backward; vanilla vim pairs it with * for forward, but you've remapped * to @" },
+        { "keys": "[[+]] / [[?]]", "desc": "Search for the word under the cursor, forward / backward", "sub": "your remaps of * and #; g* / g# also match inside longer words" },
         { "keys": "`:noh`", "desc": "Clear search highlighting" }
       ],
       "tip": "Search is smart-case (your config): lowercase matches everything, any uppercase makes it exact."

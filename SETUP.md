@@ -57,9 +57,14 @@ vim.keymap.set({ "n", "v", "o" }, "æ", "$")
 vim.keymap.set({ "n", "v", "o" }, "å", "^")
 
 -- ' → "  and  * (shift+') → @  (register prefix and macro playback on one key)
--- Note: this shadows ' (jump to mark) and * (search word under cursor; # still works)
+-- Note: this shadows ' (jump to mark); the old * lives on + instead (below)
 vim.keymap.set({ "n", "v" }, "'", '"')
 vim.keymap.set({ "n", "v" }, "*", "@")
+
+-- + → *  and  ? (shift++) → #  (search word under cursor, forward/backward)
+-- Both were free: + duplicates Enter, and ? was replaced by the _ remap
+vim.keymap.set({ "n", "v" }, "+", "*")
+vim.keymap.set({ "n", "v" }, "?", "#")
 
 -- ============================================================
 -- General settings
