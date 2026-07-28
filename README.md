@@ -26,4 +26,4 @@ The site updates a minute or so after pushing.
 
 ## Machine setup
 
-Editor/VSCode setup for a new machine lives in the [Neovim setup guide artifact](https://claude.ai/code/artifact/6d0d2a82-95be-44c9-be3f-cc0453a81275).
+Editor/VSCode setup for a new machine (Neovim, vscode-neovim, plugins, the full init.lua): see [SETUP.md](SETUP.md).
