@@ -22,6 +22,7 @@ SITE_TITLE = "Cheat Sheets"
 TAGS = {
     "custom": ("custom", "custom"),
     "flash": ("plugin", "flash"),
+    "surround": ("plugin", "surround"),
 }
 
 CSS = """

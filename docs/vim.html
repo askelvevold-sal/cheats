@@ -89,7 +89,7 @@
 <main>
 <header><a class="back" href="index.html">&larr; all sheets</a>
 <h1>Vim / Neovim</h1>
-<span class="sub">personalized — includes the Norwegian remaps and flash.nvim</span></header>
+<span class="sub">personalized — Norwegian remaps, flash.nvim and nvim-surround</span></header>
 <div class="filter-wrap"><input id="filter" type="search" placeholder="Filter Vim / Neovim…" aria-label="Filter commands"></div>
 <div class="grid">
 <section class="card featured"><h2>Search &amp; Replace<span class="note">&mdash; the one you keep googling</span></h2>
@@ -107,13 +107,24 @@
 <div class="row"><span class="keys"><kbd>-</kbd><span class="tag custom">custom</span></span><span class="desc">Search (same as <kbd>/</kbd>)</span></div>
 <div class="row"><span class="keys"><kbd>æ</kbd><span class="tag custom">custom</span></span><span class="desc">Jump to end of line (same as <kbd>$</kbd>)</span></div>
 <div class="row"><span class="keys"><kbd>å</kbd><span class="tag custom">custom</span></span><span class="desc">Jump to first character of line (same as <kbd>^</kbd>)</span></div>
-<div class="tip">These work with operators too: <kbd>d</kbd><kbd>æ</kbd> deletes to end of line, <kbd>y</kbd><kbd>å</kbd> yanks to start.</div>
+<div class="row"><span class="keys"><kbd>&#x27;</kbd><span class="tag custom">custom</span></span><span class="desc">Register prefix (same as <kbd>&quot;</kbd>)<small>&#x27;ayy yanks the line into register a, &#x27;ap pastes it back — both register keys now live on one key</small></span></div>
+<div class="row"><span class="keys"><kbd>*</kbd><span class="tag custom">custom</span></span><span class="desc">Run macro (same as <kbd>@</kbd>) — <kbd>Shift</kbd>+<kbd>&#x27;</kbd> on your layout<small>record with qa … q, replay with *a, repeat the last macro with **</small></span></div>
+<div class="tip">These work with operators too: <kbd>d</kbd><kbd>æ</kbd> deletes to end of line, <kbd>y</kbd><kbd>å</kbd> yanks to start. Trade-offs: <kbd>&#x27;</kbd> no longer jumps to marks, and <kbd>*</kbd> no longer searches the word under the cursor (<kbd>#</kbd> still does, backward).</div>
 </section>
 <section class="card"><h2>Flash.nvim<span class="note">&mdash; jump anywhere</span></h2>
 <div class="row"><span class="keys"><kbd>s</kbd> + 2 chars<span class="tag plugin">flash</span></span><span class="desc">Labels appear on every match — press a label to jump there</span></div>
 <div class="row"><span class="keys"><kbd>S</kbd><span class="tag plugin">flash</span></span><span class="desc">Label syntax nodes around cursor — select the block/function you&#x27;re in</span></div>
 <div class="row"><span class="keys"><kbd>d</kbd><kbd>s</kbd> + chars</span><span class="desc">Delete from cursor to the jump target<small>works with y, c too</small></span></div>
 <div class="row"><span class="keys"><kbd>f</kbd> / <kbd>t</kbd> + char</span><span class="desc">Jump onto / just before a character; repeat <kbd>f</kbd> to hop to next match</span></div>
+</section>
+<section class="card"><h2>Surround<span class="note">&mdash; wrap, change, delete pairs</span></h2>
+<div class="row"><span class="keys"><kbd>ys</kbd> + motion + char<span class="tag plugin">surround</span></span><span class="desc">Wrap a motion: <code class="cmd">ysiw&quot;</code> puts quotes around the word under the cursor<small>ys$) wraps from cursor to end of line in parens</small></span></div>
+<div class="row"><span class="keys"><kbd>yss</kbd> + char<span class="tag plugin">surround</span></span><span class="desc">Wrap the whole line</span></div>
+<div class="row"><span class="keys"><kbd>S</kbd> + char<span class="tag plugin">surround</span></span><span class="desc">In visual mode: wrap the selection<small>select first, then S&quot; — flash&#x27;s treesitter S is normal-mode only to make room for this</small></span></div>
+<div class="row"><span class="keys"><kbd>cs</kbd> + old + new<span class="tag plugin">surround</span></span><span class="desc">Change one surround into another: <code class="cmd">cs&quot;&#x27;</code> turns &quot;word&quot; into &#x27;word&#x27;</span></div>
+<div class="row"><span class="keys"><kbd>cst</kbd> + tag<span class="tag plugin">surround</span></span><span class="desc">Change the surrounding HTML tag: <code class="cmd">cst&lt;div&gt;</code></span></div>
+<div class="row"><span class="keys"><kbd>ds</kbd> + char<span class="tag plugin">surround</span></span><span class="desc">Delete a surround: <code class="cmd">ds(</code> removes the parentheses, keeps the content</span></div>
+<div class="tip">Bracket direction matters when adding: closing <code class="cmd">)</code> gives (tight), opening <code class="cmd">(</code> gives ( spaced ). Use <kbd>t</kbd> as the target for HTML tags: <code class="cmd">dst</code>, <code class="cmd">ysiwt</code>.</div>
 </section>
 <section class="card"><h2>Modes</h2>
 <div class="row"><span class="keys"><kbd>i</kbd> / <kbd>a</kbd></span><span class="desc">Insert before / after cursor</span></div>
@@ -160,7 +171,7 @@
 <div class="row"><span class="keys"><kbd>-</kbd>text<kbd>Enter</kbd></span><span class="desc">Search forward<small>your remap of /</small></span></div>
 <div class="row"><span class="keys"><kbd>?</kbd>text</span><span class="desc">Search backward</span></div>
 <div class="row"><span class="keys"><kbd>n</kbd> / <kbd>N</kbd></span><span class="desc">Next / previous match</span></div>
-<div class="row"><span class="keys"><kbd>*</kbd> / <kbd>#</kbd></span><span class="desc">Search for the word under the cursor, forward / backward</span></div>
+<div class="row"><span class="keys"><kbd>#</kbd></span><span class="desc">Search for the word under the cursor<small>searches backward; vanilla vim pairs it with * for forward, but you&#x27;ve remapped * to @</small></span></div>
 <div class="row"><span class="keys"><code class="cmd">:noh</code></span><span class="desc">Clear search highlighting</span></div>
 <div class="tip">Search is smart-case (your config): lowercase matches everything, any uppercase makes it exact.</div>
 </section>

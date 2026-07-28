@@ -2,7 +2,7 @@
   "title": "Vim / Neovim",
   "slug": "vim",
   "icon": "⌨️",
-  "subtitle": "personalized — includes the Norwegian remaps and flash.nvim",
+  "subtitle": "personalized — Norwegian remaps, flash.nvim and nvim-surround",
   "sections": [
     {
       "title": "Search & Replace",
@@ -25,9 +25,11 @@
         { "keys": "[[ø]]", "tag": "custom", "desc": "Command mode (same as [[:]])" },
         { "keys": "[[-]]", "tag": "custom", "desc": "Search (same as [[/]])" },
         { "keys": "[[æ]]", "tag": "custom", "desc": "Jump to end of line (same as [[$]])" },
-        { "keys": "[[å]]", "tag": "custom", "desc": "Jump to first character of line (same as [[^]])" }
+        { "keys": "[[å]]", "tag": "custom", "desc": "Jump to first character of line (same as [[^]])" },
+        { "keys": "[[']]", "tag": "custom", "desc": "Register prefix (same as [[\"]])", "sub": "'ayy yanks the line into register a, 'ap pastes it back — both register keys now live on one key" },
+        { "keys": "[[*]]", "tag": "custom", "desc": "Run macro (same as [[@]]) — [[Shift]]+[[']] on your layout", "sub": "record with qa … q, replay with *a, repeat the last macro with **" }
       ],
-      "tip": "These work with operators too: [[d]][[æ]] deletes to end of line, [[y]][[å]] yanks to start."
+      "tip": "These work with operators too: [[d]][[æ]] deletes to end of line, [[y]][[å]] yanks to start. Trade-offs: [[']] no longer jumps to marks, and [[*]] no longer searches the word under the cursor ([[#]] still does, backward)."
     },
     {
       "title": "Flash.nvim",
@@ -38,6 +40,19 @@
         { "keys": "[[d]][[s]] + chars", "desc": "Delete from cursor to the jump target", "sub": "works with y, c too" },
         { "keys": "[[f]] / [[t]] + char", "desc": "Jump onto / just before a character; repeat [[f]] to hop to next match" }
       ]
+    },
+    {
+      "title": "Surround",
+      "note": "wrap, change, delete pairs",
+      "rows": [
+        { "keys": "[[ys]] + motion + char", "tag": "surround", "desc": "Wrap a motion: `ysiw\"` puts quotes around the word under the cursor", "sub": "ys$) wraps from cursor to end of line in parens" },
+        { "keys": "[[yss]] + char", "tag": "surround", "desc": "Wrap the whole line" },
+        { "keys": "[[S]] + char", "tag": "surround", "desc": "In visual mode: wrap the selection", "sub": "select first, then S\" — flash's treesitter S is normal-mode only to make room for this" },
+        { "keys": "[[cs]] + old + new", "tag": "surround", "desc": "Change one surround into another: `cs\"'` turns \"word\" into 'word'" },
+        { "keys": "[[cst]] + tag", "tag": "surround", "desc": "Change the surrounding HTML tag: `cst<div>`" },
+        { "keys": "[[ds]] + char", "tag": "surround", "desc": "Delete a surround: `ds(` removes the parentheses, keeps the content" }
+      ],
+      "tip": "Bracket direction matters when adding: closing `)` gives (tight), opening `(` gives ( spaced ). Use [[t]] as the target for HTML tags: `dst`, `ysiwt`."
     },
     {
       "title": "Modes",
@@ -99,7 +114,7 @@
         { "keys": "[[-]]text[[Enter]]", "desc": "Search forward", "sub": "your remap of /" },
         { "keys": "[[?]]text", "desc": "Search backward" },
         { "keys": "[[n]] / [[N]]", "desc": "Next / previous match" },
-        { "keys": "[[*]] / [[#]]", "desc": "Search for the word under the cursor, forward / backward" },
+        { "keys": "[[#]]", "desc": "Search for the word under the cursor", "sub": "searches backward; vanilla vim pairs it with * for forward, but you've remapped * to @" },
         { "keys": "`:noh`", "desc": "Clear search highlighting" }
       ],
       "tip": "Search is smart-case (your config): lowercase matches everything, any uppercase makes it exact."
