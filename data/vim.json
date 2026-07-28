@@ -23,7 +23,8 @@
       "title": "Norwegian remaps",
       "rows": [
         { "keys": "[[ø]]", "tag": "custom", "desc": "Command mode (same as [[:]])" },
-        { "keys": "[[-]]", "tag": "custom", "desc": "Search (same as [[/]])" },
+        { "keys": "[[-]]", "tag": "custom", "desc": "Search forward (same as [[/]])" },
+        { "keys": "[[_]]", "tag": "custom", "desc": "Search backward (same as [[?]]) — [[Shift]]+[[-]], so both directions share the key" },
         { "keys": "[[æ]]", "tag": "custom", "desc": "Jump to end of line (same as [[$]])" },
         { "keys": "[[å]]", "tag": "custom", "desc": "Jump to first character of line (same as [[^]])" },
         { "keys": "[[']]", "tag": "custom", "desc": "Register prefix (same as [[\"]])", "sub": "'ayy yanks the line into register a, 'ap pastes it back — both register keys now live on one key" },
@@ -112,7 +113,7 @@
       "title": "Search",
       "rows": [
         { "keys": "[[-]]text[[Enter]]", "desc": "Search forward", "sub": "your remap of /" },
-        { "keys": "[[?]]text", "desc": "Search backward" },
+        { "keys": "[[_]]text[[Enter]]", "desc": "Search backward", "sub": "your remap of ?" },
         { "keys": "[[n]] / [[N]]", "desc": "Next / previous match" },
         { "keys": "[[#]]", "desc": "Search for the word under the cursor", "sub": "searches backward; vanilla vim pairs it with * for forward, but you've remapped * to @" },
         { "keys": "`:noh`", "desc": "Clear search highlighting" }

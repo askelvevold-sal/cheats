@@ -48,8 +48,9 @@ Save as `%LOCALAPPDATA%\nvim\init.lua` (i.e. `C:\Users\<you>\AppData\Local\nvim\
 -- ø → :  (command mode without Shift+.)
 vim.keymap.set({ "n", "v" }, "ø", ":")
 
--- - → /  (search without Shift+7; classic Scandinavian vim remap)
+-- - → /  and  _ (shift+-) → ?  (search forward/backward on the same key)
 vim.keymap.set({ "n", "v" }, "-", "/")
+vim.keymap.set({ "n", "v" }, "_", "?")
 
 -- æ → $ and å → ^  (jump to end/start of line without AltGr gymnastics)
 vim.keymap.set({ "n", "v", "o" }, "æ", "$")
